@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Still Time: beat exam stress</title>
+<meta name="claude:search" content="A polished no-scroll web app for students aged 15 to 17 dealing with exam stress. Home screen with a huge bubbly headline, floating glass spheres and a stress gauge check-in, plus tabs for breathing, a study planner, feelings resets, a brain dump where a paper shredder slides in and shreds your worries, a ring focus timer, a wins board with confetti, study techniques, myth cards, an exam-day checklist and help.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Modak&family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0f2e;--bg2:rgba(17,22,58,.72);--ink:#f3f0ff;--mute:#a9b0dd;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--acc:#8f9bff;--hot:#ff9d8a;--on:#0b0f2e;--sh:rgba(0,0,0,.35);--gr:.05;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1ff;--bg2:rgba(255,255,255,.75);--ink:#151a4a;--mute:#555c92;--card:rgba(255,255,255,.7);--line:rgba(21,26,74,.15);--acc:#4651e0;--hot:#d8553f;--on:#fff;--sh:rgba(40,40,120,.2);--gr:.04;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f1ff;--bg2:rgba(255,255,255,.75);--ink:#151a4a;--mute:#555c92;--card:rgba(255,255,255,.7);--line:rgba(21,26,74,.15);--acc:#4651e0;--hot:#d8553f;--on:#fff;--sh:rgba(40,40,120,.2);--gr:.04;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 12% -8%,color-mix(in srgb,var(--acc) 24%,transparent),transparent),radial-gradient(760px 520px at 100% 105%,color-mix(in srgb,var(--hot) 15%,transparent),transparent)}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--gr);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,h3,.f{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif}
+h2{font-size:clamp(1.7rem,4.5vw,2.6rem);margin:0 0 6px;font-weight:800;letter-spacing:-.025em}
+h3{margin:0}
+p{margin:.3em 0;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#glow{position:fixed;left:0;top:0;width:200px;height:200px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 30%,transparent),transparent 68%)}
+@media(pointer:coarse){#glow{display:none}}
+header{display:flex;align-items:center;gap:20px;padding:0 20px;height:60px;flex:none;background:var(--bg2);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.logo{font:800 1.2rem "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:10px;white-space:nowrap;letter-spacing:-.02em}
+.logo i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--hot) 40%,var(--acc));box-shadow:0 0 14px color-mix(in srgb,var(--acc) 70%,transparent)}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;height:100%;flex:1;position:relative}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;padding:0 14px;font-weight:500;color:var(--mute);transition:color .2s}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=page]{color:var(--ink);font-weight:700}
+#ind{position:absolute;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--acc),var(--hot));transition:left .4s cubic-bezier(.3,1.25,.4,1),width .4s;box-shadow:0 -4px 14px var(--acc)}
+@media(max-width:640px){.logo b{display:none}header{gap:8px;padding:0 10px}}
+main{flex:1;position:relative;min-height:0;z-index:1}
+.page{position:absolute;inset:0;display:none;padding:22px 18px;overflow:auto;flex-direction:column;align-items:center}
+.page.on{display:flex;animation:pg .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}}
+.wrap{width:min(100%,720px);margin:auto 0}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));background-color:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 50px -20px var(--sh),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--hot)));color:var(--on);border:0;border-radius:14px;padding:.7em 1.4em;font-weight:700;margin:10px 8px 0 0;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.hot{background:linear-gradient(135deg,var(--hot),color-mix(in srgb,var(--hot) 60%,var(--acc)));color:#1b1230;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--hot) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.5em 1.1em;margin:0 8px 8px 0;font-weight:500;transition:.2s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--hot)));color:var(--on);border-color:transparent;font-weight:700}
+label{display:block;font-weight:700;margin-top:14px;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--hot)) 0/var(--p,50%) 100% no-repeat,var(--line);margin:12px 0 4px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe3ff);border:3px solid var(--hot);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--hot)}
+input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7em 1em}
+.out{margin-top:16px;color:var(--ink)}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.tiles3 div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.tiles3 b{display:block;font:800 clamp(1.8rem,6vw,2.6rem)/1 "Bricolage Grotesque";background:linear-gradient(135deg,var(--acc),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tiles3 small{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink)}
+.steps b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#1b1230;font:800 .85rem "Bricolage Grotesque";margin-bottom:6px}
+/* home */
+#home{padding:0;overflow:hidden;--mx:0;--my:0}
+.orbs i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.65),color-mix(in srgb,var(--c) 40%,transparent) 42%,color-mix(in srgb,var(--c) 10%,transparent) 72%);box-shadow:inset -8px -10px 24px color-mix(in srgb,var(--c) 30%,transparent),0 20px 40px -12px color-mix(in srgb,var(--c) 40%,transparent);transform:translate(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hm{width:min(100%,1080px);margin:auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;position:relative;z-index:1}
+#ttl{margin:0;font:400 min(8vw,15vh,7.4rem)/.8 Modak,"Bricolage Grotesque",sans-serif;color:var(--ink);text-shadow:0 .012em 0 #b9c0ff,0 .025em 0 #9aa3ff,0 .04em 0 #7d87f0,0 .055em 0 #626cd8,0 .07em 0 #4c55b8,0 .09em .04em rgba(0,0,0,.35),0 .16em .22em rgba(0,0,0,.3)}
+#ttl div{padding:.08em 0}
+#ttl div+div{color:#ffb7a8;text-shadow:0 .012em 0 #ff9d8a,0 .025em 0 #f0836f,0 .04em 0 #d96a58,0 .055em 0 #b9514f,0 .07em 0 #8f3c45,0 .09em .04em rgba(0,0,0,.35),0 .16em .22em rgba(0,0,0,.3)}
+#ttl span{display:inline-block;cursor:default}
+#ttl span.b{animation:boing .55s}
+@keyframes boing{40%{transform:translateY(-.14em) scale(1.12)}}
+.sub{font-size:clamp(1rem,1.8vw,1.2rem);max-width:42ch;margin:18px 0 20px;color:var(--ink);opacity:.82}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:470px}
+.tile{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative;transition:transform .25s,border-color .25s,background .25s;overflow:hidden}
+.tile:hover{transform:translateY(-4px);border-color:var(--acc)}
+.tile svg{width:30px;height:30px;stroke:var(--hot);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.tile b{font:700 1.05rem "Bricolage Grotesque"}.tile span{font-size:.85rem;color:var(--mute)}
+.gauge{text-align:center;padding:22px 24px;max-width:430px;justify-self:end;width:100%}
+.gauge svg{width:100%;max-width:300px;overflow:visible}
+.gauge .gv{margin-top:-62px;position:relative}
+.gauge .gv b{font:800 4rem/1 "Bricolage Grotesque"}
+.gauge .gv small{color:var(--mute);font-size:1.1rem}
+.gauge label{margin:8px 0 0;font-size:.95rem}
+.gauge p{min-height:3em;color:var(--ink);font-size:.95rem;margin:8px 0 0}
+@media(max-width:820px){.hm{grid-template-columns:1fr;gap:12px;text-align:center}#ttl{font-size:min(15vw,11vh,5.5rem)}.tiles{display:none}.sub{margin:10px auto}.gauge{justify-self:center;padding:14px 20px}.gauge .gv{margin-top:-50px}.gauge .gv b{font-size:3rem}}
+/* breathe */
+.orbW{width:min(44vh,70vw,290px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:10px auto}
+#orb{width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--acc) 55%,var(--hot));box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 16%,transparent),0 0 0 42px color-mix(in srgb,var(--acc) 8%,transparent),0 0 80px color-mix(in srgb,var(--acc) 70%,transparent);transition:transform 4s ease-in-out}
+#bt{position:absolute;font:700 1.3rem "Bricolage Grotesque";text-shadow:0 2px 12px var(--bg)}
+/* focus */
+.ring{position:relative;width:min(40vh,72vw,250px);margin:6px auto}
+.ring svg{width:100%;display:block}
+.rt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big{font:800 clamp(2.6rem,10vw,3.8rem)/1 "Bricolage Grotesque";font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* flip */
+.flip{position:relative;width:100%;height:min(32svh,220px);min-height:160px;perspective:900px;border:0;background:none;padding:0;text-align:left;margin-top:10px}
+.flip i{position:absolute;inset:0;border-radius:22px;padding:24px;font-style:normal;backface-visibility:hidden;transition:transform .6s;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),var(--card);display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 50px -20px var(--sh)}
+.flip i+i{transform:rotateY(180deg);background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,var(--hot)));color:var(--on)}
+.flip i+i p{color:var(--on)}
+.flip.on i:first-child{transform:rotateY(-180deg)}.flip.on i+i{transform:none}
+.flip h3{font-size:clamp(1.3rem,4vw,1.9rem)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--hot));transition:width .4s}
+.ck{display:flex;gap:12px;align-items:center;padding:7px 0;font-weight:500;margin:0}
+.ck input{width:20px;height:20px;accent-color:var(--hot);flex:none}
+/* shredder */
+.stage{position:relative;margin-top:12px}
+.paperbox,.paper{background:#f3eee4;color:#1b1f4a;border:1px solid #d8d0c0;border-radius:10px;padding:14px 16px;font:500 1rem/1.5 "DM Sans",sans-serif;white-space:pre-wrap;overflow:hidden;overflow-wrap:anywhere}
+#dt{display:block;width:100%;height:30svh;min-height:120px;resize:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.4)}
+#dt::placeholder{color:#8a86a0}
+.under{min-height:150px;transition:opacity .3s}
+.sx{position:absolute;pointer-events:none;z-index:2}
+.sx .paper{position:absolute;left:0;top:0;box-shadow:none;border-radius:6px;will-change:transform}
+.mach{position:absolute;left:0;width:100%}
+.head{position:absolute;left:-8px;right:-8px;top:0;height:40px;border-radius:14px;z-index:3;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 48%,#080b24),color-mix(in srgb,var(--acc) 20%,#080b24));border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);border-top:3px solid #05071a;box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+.head:before{content:"";position:absolute;left:16px;right:70px;bottom:11px;height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.head i{position:absolute;right:18px;bottom:10px;width:10px;height:10px;border-radius:50%;background:#46507e;transition:.2s}
+.head.on i{background:var(--hot);box-shadow:0 0 14px var(--hot)}
+.bin{position:absolute;left:0;right:0;top:40px;height:96px;border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(255,255,255,.03))}
+.low{position:absolute;left:0;top:40px;width:100%;height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.strip{position:absolute;top:0;overflow:hidden;transform-origin:50% 0}
+.strip .paper{border-radius:0;border:0}
+/* wins */
+#wboard{position:absolute;right:18px;bottom:18px;width:min(290px,calc(100% - 36px));z-index:2}
+#wboard h3{font-size:.95rem;color:var(--mute);margin-bottom:8px;font-weight:700}
+.note{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:12px;padding:9px 13px;margin-top:6px;font-size:.95rem;box-shadow:0 12px 24px -12px var(--sh);animation:in .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes in{from{transform:translateY(24px) scale(.85);opacity:0}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:700px){#wins{padding-bottom:210px}}
+/* tricks */
+.tk{width:min(100%,940px);margin:auto 0;display:grid;grid-template-columns:260px 1fr;gap:20px}
+.tl button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:16px;padding:13px 15px;margin-bottom:6px;color:var(--mute);transition:.2s}
+.tl button b{display:block;font:700 1.05rem "Bricolage Grotesque";color:var(--ink)}
+.tl button:hover{background:var(--card)}
+.tl button[aria-pressed=true]{background:var(--card);border-color:var(--line);box-shadow:inset 3px 0 0 var(--hot)}
+.dp{background:linear-gradient(160deg,rgba(255,255,255,.1),transparent),var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 24px 50px -20px var(--sh)}
+.dp h2{margin:0 0 4px}
+.dp .row{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+.mt small{display:block;color:var(--mute);font-size:.8rem;margin-bottom:4px}
+.mt span{display:inline-block;width:26px;height:8px;border-radius:5px;background:var(--line);margin-right:4px}
+.mt span.f{background:var(--acc)}.mt.e span.f{background:var(--hot)}
+.dp ol{padding-left:0;list-style:none;counter-reset:s;margin:10px 0}
+.dp li{counter-increment:s;display:flex;gap:12px;padding:8px 0;color:var(--ink)}
+.dp li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);font:700 .85rem "Bricolage Grotesque";display:grid;place-items:center}
+.try{margin-top:12px;background:color-mix(in srgb,var(--hot) 14%,transparent);border:1px dashed var(--hot);border-radius:16px;padding:12px 16px;color:var(--ink)}
+@media(max-width:760px){.tk{grid-template-columns:1fr}.tl{display:flex;overflow-x:auto;gap:6px}.tl button{width:auto;flex:none;margin:0}.tl button span{display:none}}
+/* help */
+.hg{display:grid;grid-template-columns:1fr 230px;gap:14px}
+.hl{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.hl b{font:800 3rem/1 "Bricolage Grotesque";background:linear-gradient(135deg,var(--acc),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){.hg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<header><div class="logo"><i></i><b>Still Time</b></div><nav id="nav" aria-label="Pages"><i id="ind"></i></nav></header>
+<main>
+<div class="page" id="home">
+<div class="orbs" aria-hidden="true"><i style="--c:var(--acc);--d:34;width:120px;height:120px;left:5%;top:14%"></i><i style="--c:var(--hot);--d:-26;width:70px;height:70px;left:44%;top:9%"></i><i style="--c:var(--acc);--d:-42;width:170px;height:170px;right:3%;top:58%"></i><i style="--c:var(--hot);--d:22;width:54px;height:54px;left:36%;bottom:10%"></i></div>
+<div class="hm"><div>
+<h1 id="ttl" aria-label="It’s not too late."></h1>
+<p class="sub">Exams feel huge right now, but they’re one chapter and there’s still time. Start with what you need most.</p>
+<div class="tiles">
+<button class="tile" data-go="breathe"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="5"/><circle cx="16" cy="16" r="11"/></svg><b>Breathe</b><span>One-minute reset</span></button>
+<button class="tile" data-go="dump"><svg viewBox="0 0 32 32"><path d="M6 6h20v8H6zM9 18v8M16 18v6M23 18v8"/></svg><b>Shred worries</b><span>Get them out of your head</span></button>
+<button class="tile" data-go="plan"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="19" rx="3"/><path d="M5 13h22M11 4v5M21 4v5"/></svg><b>Plan my days</b><span>Turn dread into numbers</span></button>
+<button class="tile" data-go="focus"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 3M13 4h6"/></svg><b>Focus</b><span>25 minutes, then rest</span></button>
+</div></div>
+<div class="card gauge"><svg viewBox="0 0 200 110"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--hot)"/></linearGradient></defs><path d="M12 100A88 88 0 0 1 188 100" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path id="ga" d="M12 100A88 88 0 0 1 188 100" pathLength="100" fill="none" stroke="url(#g2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="50" style="transition:stroke-dashoffset .4s"/></svg>
+<div class="gv"><b id="sn">5</b><small>/10</small></div><label for="st">How stressed are you right now?</label><input id="st" type="range" min="0" max="10" value="5"><p id="sm" aria-live="polite"></p><button class="btn" id="sg" style="margin:0"></button></div>
+</div></div>
+
+<div class="page" id="breathe"><div class="wrap" style="text-align:center"><h2>Calm your body first</h2><p style="margin:0 auto">Slow breathing tells your brain the danger is over. One minute is enough.</p>
+<div class="orbW"><div id="orb"></div><span id="bt">Ready?</span></div>
+<button class="btn" id="bgo">Start box breathing</button><p>In 4, hold 4, out 4, hold 4. Four rounds.</p></div></div>
+
+<div class="page" id="plan"><div class="wrap"><h2>Make time feel smaller</h2><div class="card">
+<label for="d" style="margin-top:0">Days until first exam: <span id="dv"></span></label><input id="d" type="range" min="1" max="60" value="14">
+<label for="h">Study hours per day you can really do: <span id="hv"></span></label><input id="h" type="range" min="1" max="8" value="4">
+<label for="s">Subjects: <span id="sv"></span></label><input id="s" type="range" min="1" max="9" value="5">
+<div class="out" id="po" style="margin-top:20px"></div></div></div></div>
+
+<div class="page" id="feel"><div class="wrap"><h2>What’s going on right now?</h2><p>Pick one for a reset that takes five minutes or less.</p>
+<div style="margin-top:14px" id="chips"></div><div class="out" id="fo"><p>Choose a feeling above.</p></div></div></div>
+
+<div class="page" id="dump"><div class="wrap"><h2>Brain dump</h2><p>Write every worry down, messy is fine. Then feed it to the shredder. Nothing is saved.</p>
+<div class="stage" id="stage"><textarea id="dt" class="paperbox" placeholder="I’m scared that..." aria-label="Your worries"></textarea>
+<div class="under" id="under"><button class="btn hot" id="dgo">Shred it</button><p id="dm" aria-live="polite" style="color:var(--ink)"></p></div></div></div></div>
+
+<div class="page" id="focus"><div class="wrap" style="text-align:center"><h2>Focus timer</h2><p style="margin:0 auto">Work hard for a short time, then rest for real.</p>
+<div class="ring"><svg viewBox="0 0 220 220"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--hot)"/></linearGradient></defs><circle cx="110" cy="110" r="96" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="rc" cx="110" cy="110" r="96" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="603.2" transform="rotate(-90 110 110)"/></svg><div class="rt"><div class="big" id="tm">25:00</div><small id="tph" style="color:var(--mute)">Focus</small></div></div>
+<div style="margin-top:6px"><button class="chip" aria-pressed="true" data-m="25,5">25 + 5</button><button class="chip" aria-pressed="false" data-m="50,10">50 + 10</button></div>
+<button class="btn" id="tgo" style="margin-top:0">Start</button><button class="btn ghost" id="trs" style="margin-top:0">Reset</button><p id="tmsg" aria-live="polite">Phone away. One topic only.</p></div></div>
+
+<div class="page" id="wins"><div class="wrap"><h2>Wins board</h2><p>Finished a chapter? Slept well? Asked a doubt? Add it. Small wins count, and they stay on this device.</p>
+<div style="display:flex;gap:8px;margin-top:14px"><input type="text" id="wi" placeholder="Today I..." aria-label="A win" maxlength="60"><button class="btn hot" id="wa" style="margin:0">Add win</button></div></div>
+<div id="wboard"><h3 id="wc"></h3><div id="wl"></div></div></div>
+
+<div class="page" id="tricks"><div class="tk"><div class="tl" id="tl" role="group" aria-label="Techniques"></div><div class="dp" id="dp"></div></div></div>
+
+<div class="page" id="myths"><div class="wrap"><h2>Lies stress tells you</h2><p id="mc">Tap the card to flip it.</p>
+<button class="flip" id="mf"></button>
+<div style="text-align:center;margin-top:14px"><button class="btn ghost" id="mp">Back</button><button class="btn" id="mn">Next</button></div></div></div>
+
+<div class="page" id="eve"><div class="wrap"><h2>Exam checklist</h2><div class="bar"><div id="pb"></div></div><p id="pm">Tick things off as you go.</p><div class="card" id="cl" style="padding:12px 22px"></div></div></div>
+
+<div class="page" id="help"><div class="wrap"><h2>When it’s more than stress</h2><div class="hg"><div class="card">
+<p style="color:var(--ink)">Talk to a parent, teacher, school counsellor or friend if, for more than a couple of weeks, you can’t sleep or eat properly, feel hopeless or numb, get panic attacks, think you’re worthless, or have thoughts of hurting yourself.</p>
+<p style="color:var(--ink)"><b>Asking for help is brave, and counsellors hear this every exam season.</b></p>
+<p style="color:var(--ink)">If you are in danger right now, call your local emergency number. Outside India, search for your country’s youth helpline.</p></div>
+<div class="card hl"><p style="margin:0">Tele-MANAS, India<br>free, 24/7</p><b>14416</b></div></div>
+<p style="margin-top:14px">General support only, not medical advice. Your marks are one chapter. You are the whole book.</p></div></div>
+</main>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// ---- cursor glow (all pages)
+var gl=$('glow'),gx=-300,gy=-300,tgx=-300,tgy=-300;
+addEventListener('pointermove',function(e){tgx=e.clientX;tgy=e.clientY;gl.style.opacity=1});
+document.addEventListener('pointerleave',function(){gl.style.opacity=0});
+(function f(){gx+=(tgx-gx)*.2;gy+=(tgy-gy)*.2;gl.style.transform='translate('+(gx-100)+'px,'+(gy-100)+'px)';requestAnimationFrame(f)})();
+// ---- ranges fill
+function rf(el){el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%')}
+document.querySelectorAll('input[type=range]').forEach(function(r){rf(r);r.addEventListener('input',function(){rf(r)})});
+// ---- router
+var P=[["home","Home"],["breathe","Breathe"],["plan","Plan"],["feel","Feelings"],["dump","Brain dump"],["focus","Focus"],["wins","Wins"],["tricks","Study tricks"],["myths","Myths"],["eve","Exam day"],["help","Help"]],nav=$('nav');
+P.forEach(function(p){var b=document.createElement('button');b.textContent=p[1];b.dataset.p=p[0];b.onclick=function(){go(p[0],1)};nav.appendChild(b)});
+function ind(b){$('ind').style.left=b.offsetLeft+14+'px';$('ind').style.width=b.offsetWidth-28+'px'}
+function go(id,sh){P.forEach(function(p){$(p[0]).classList.toggle('on',p[0]===id)});
+nav.querySelectorAll('button').forEach(function(b){var on=b.dataset.p===id;if(on){b.setAttribute('aria-current','page');ind(b);b.scrollIntoView({inline:'center',block:'nearest'})}else b.removeAttribute('aria-current')});
+if(sh){try{location.hash=id}catch(e){}}}
+addEventListener('hashchange',function(){var h=location.hash.slice(1);if(P.some(function(p){return p[0]===h}))go(h)});
+addEventListener('resize',function(){var b=nav.querySelector('[aria-current]');if(b)ind(b)});
+// ---- home
+['It’s not','too late.'].forEach(function(ln){var d=document.createElement('div');ln.split('').forEach(function(c){var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.setAttribute('aria-hidden','true');s.onpointerenter=function(){s.classList.remove('b');void s.offsetWidth;s.classList.add('b')};d.appendChild(s)});$('ttl').appendChild(d)});
+$('home').addEventListener('pointermove',function(e){var r=$('home').getBoundingClientRect();$('home').style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);$('home').style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go,1)}});
+function ci(){var v=+$('st').value,m,g,t;$('sn').textContent=v;$('ga').style.strokeDashoffset=100-v*10;
+if(v<=3){m='Manageable. Keep your routine steady and plan the weeks ahead.';t='plan';g='Build a study plan'}
+else if(v<=6){m='Noticeable. A short reset now will make studying easier later.';t='feel';g='Find a quick reset'}
+else{m='That’s high. Calm your body first, then deal with the work. If it stays this high for weeks, tell someone.';t='breathe';g='Start breathing'}
+$('sm').textContent=m;$('sg').textContent=g;$('sg').onclick=function(){go(t,1)}}
+$('st').oninput=ci;ci();
+// ---- breathe
+var run=0,t0;
+$('bgo').onclick=function(){if(run){run=0;clearTimeout(t0);$('orb').style.transform='scale(1)';$('bt').textContent='Ready?';$('bgo').textContent='Start box breathing';return}
+run=1;$('bgo').textContent='Stop';var st=[['Breathe in',1.7],['Hold',1.7],['Breathe out',1],['Hold',1]],i=0;
+(function f(){if(!run)return;var s=st[i%4];$('bt').textContent=s[0];$('orb').style.transform='scale('+s[1]+')';i++;if(i>16){run=0;$('bt').textContent='Well done';$('bgo').textContent='Go again';return}t0=setTimeout(f,4000)})()};
+// ---- plan
+function plan(){var d=+$('d').value,hh=+$('h').value,s=+$('s').value;$('dv').textContent=d;$('hv').textContent=hh;$('sv').textContent=s;
+var rest=Math.floor(d/7),days=Math.max(d-rest-Math.min(1,d-1),1),tot=days*hh,per=tot/s,m;
+if(d<=3)m='Triage mode: skip new topics. Revise the highest-mark chapters and past questions. Protect your sleep.';
+else if(d<=10)m='Short runway: 2 or 3 passes of the key chapters, then past papers. Fix mistakes instead of rereading everything.';
+else m='You have room: cover each subject once, revise, then do past papers in the last week.';
+$('po').innerHTML='<div class="tiles3"><div><b>'+Math.round(tot)+'</b><small>study hours</small></div><div><b>'+per.toFixed(1)+'</b><small>hours per subject</small></div><div><b>'+rest+'</b><small>rest day'+(rest==1?'':'s')+'</small></div></div><p style="color:var(--ink)">Use 45 min study + 10 min break blocks, with a light final day. '+m+'</p>'}
+['d','h','s'].forEach(function(i){$(i).addEventListener('input',plan)});plan();
+// ---- feelings
+var F={"Panicking":["Feet flat on the floor. Name 5 things you see, 4 you can touch, 3 you hear.","Breathe out longer than you breathe in, 5 times.","Write the one next task. Only that one."],
+"Can’t focus":["Set a 10-minute timer and promise only that.","Phone in another room. Water on the desk.","Do questions, not rereading."],
+"Can’t sleep":["Write tomorrow’s worries on paper, close the notebook.","Screens off 30 minutes before bed.","Lying quietly still rests you. Don’t fight it."],
+"Feeling behind":["List the topics worth the most marks. Do those first.","Compare with last week’s you, not others.","Ask a teacher what matters most."],
+"Numb or unmotivated":["Walk outside for 10 minutes.","Do the easiest 5-minute task to get moving.","Message someone you trust. Burnout needs company, not willpower."]};
+Object.keys(F).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=function(){$('chips').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');$('fo').innerHTML='<div class="steps">'+F[k].map(function(x,i){return'<div><b>'+(i+1)+'</b><br>'+x+'</div>'}).join('')+'</div>'};$('chips').appendChild(b)});
+// ---- shredder
+var busy=0;
+$('dgo').onclick=function(){var tx=$('dt');if(busy)return;if(!tx.value.trim()){$('dm').textContent='Write something first. Even one worry counts.';return}
+busy=1;$('dm').textContent='';
+var W=tx.offsetWidth,H=tx.offsetHeight,HD=40,BH=96,C=26,txt=tx.value,sw=W/C,st=[];
+function paper(){var p=document.createElement('div');p.className='paper';p.textContent=txt;p.style.width=W+'px';p.style.height=H+'px';return p}
+var sx=document.createElement('div');sx.className='sx';sx.style.cssText='left:'+tx.offsetLeft+'px;top:'+tx.offsetTop+'px;width:'+W+'px;height:'+H+'px';
+var mach=document.createElement('div');mach.className='mach';mach.style.cssText='top:'+H+'px;height:'+(HD+BH)+'px';
+var bin=document.createElement('div'),low=document.createElement('div'),head=document.createElement('div'),top=paper();
+bin.className='bin';low.className='low';head.className='head';head.innerHTML='<i></i>';
+for(var c=0;c<C;c++){var s=document.createElement('div');s.className='strip';s.style.cssText='left:'+(c*sw)+'px;width:'+(sw-1.5)+'px;height:'+BH+'px';var q=paper();q.style.left=(-c*sw)+'px';s.appendChild(q);low.appendChild(s);st.push({s:s,q:q,k:.9+Math.random()*.1,ph:Math.random()*6})}
+mach.appendChild(bin);mach.appendChild(low);mach.appendChild(head);sx.appendChild(top);sx.appendChild(mach);$('stage').appendChild(sx);
+tx.style.visibility='hidden';$('under').style.opacity=0;
+mach.animate([{transform:'translateY(150px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:700,easing:'cubic-bezier(.2,1.25,.4,1)'});
+var D=(H+HD+BH)/.9+10,dur=Math.max(3000,H*11);
+setTimeout(function(){head.classList.add('on');var t1=performance.now();
+(function f(now){var p=Math.min(1,(now-t1)/dur),e=.5-Math.cos(p*Math.PI)/2,d=D*e;
+top.style.transform='translateY('+d+'px)';top.style.clipPath='inset(0 0 '+Math.min(H,d)+'px 0)';
+st.forEach(function(o){o.q.style.transform='translateY('+(d*o.k-HD-H)+'px)';o.s.style.transform='rotate('+Math.sin(now/240+o.ph)*1.6+'deg)'});
+head.style.transform='translate('+(Math.random()-.5)*1.6+'px,'+(Math.random()-.5)*1+'px)';
+if(p<1)requestAnimationFrame(f);else{head.style.transform='none';head.classList.remove('on');
+mach.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(150px)',opacity:0}],{duration:600,delay:300,easing:'ease-in',fill:'forwards'}).onfinish=function(){sx.remove();tx.value='';tx.style.visibility='visible';$('under').style.opacity=1;busy=0;$('dm').textContent='Shredded and gone. Now pick ONE small next step and do it for 10 minutes.'}}})(t1)},650)};
+// ---- focus ring
+var mode=[25,5],ph=0,end=0,iv=0,left=1500,tot=1500;
+function show(){var m=Math.floor(left/60),s=left%60;$('tm').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('rc').style.strokeDashoffset=603.2*(left/tot);$('rc').style.transition='stroke-dashoffset .3s'}
+function stopT(){clearInterval(iv);iv=0;$('tgo').textContent='Start'}
+function rs(){stopT();ph=0;tot=left=mode[0]*60;$('tph').textContent='Focus';show();$('tmsg').textContent='Phone away. One topic only.'}
+$('tgo').onclick=function(){if(iv){stopT();return}end=Date.now()+left*1000;$('tgo').textContent='Pause';iv=setInterval(function(){left=Math.max(0,Math.round((end-Date.now())/1000));show();if(!left){stopT();ph=1-ph;tot=left=mode[ph]*60;$('tph').textContent=ph?'Break':'Focus';show();$('tmsg').textContent=ph?'Break time. Stand up, stretch, drink water. Not your phone.':'Break over. Ready for the next round?'}},250)};
+$('trs').onclick=rs;
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-m]').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');mode=b.dataset.m.split(',').map(Number);rs()}});show();
+// ---- confetti
+var cv=$('cf'),cx=cv.getContext('2d'),cp=[],cr=0;
+function cs(){cv.width=innerWidth;cv.height=innerHeight}cs();addEventListener('resize',cs);
+function confetti(x,y){var cl=['#8f9bff','#ff9d8a','#ffffff','#c9d0ff','#ffd2c8'];
+for(var i=0;i<170;i++){var a=-Math.PI/2+(Math.random()-.5)*2.4,s=Math.random()*14+5;cp.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:Math.random()*9+5,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cl[i%5],l:1})}
+if(!cr){cr=1;(function f(){cx.clearRect(0,0,cv.width,cv.height);cp=cp.filter(function(p){return p.l>0&&p.y<cv.height+20});cp.forEach(function(p){p.vy+=.35;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.006;cx.save();cx.globalAlpha=Math.min(1,p.l*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});if(cp.length)requestAnimationFrame(f);else{cr=0;cx.clearRect(0,0,cv.width,cv.height)}})()}}
+// ---- wins
+var wl=[];try{wl=JSON.parse(localStorage.getItem('stillWins')||'[]')}catch(e){}
+function rw(){$('wl').innerHTML='';wl.slice(-5).reverse().forEach(function(x,i){var d=document.createElement('div');d.className='note';if(i)d.style.animation='none';d.textContent=x;$('wl').appendChild(d)});$('wc').textContent=wl.length?'Your wins ('+wl.length+')':'Your wins will appear here'}
+function aw(){var v=$('wi').value.trim();if(!v)return;wl.push(v.slice(0,60));$('wi').value='';try{localStorage.setItem('stillWins',JSON.stringify(wl))}catch(e){}rw();var r=$('wa').getBoundingClientRect();confetti(r.left+r.width/2,r.top)}
+$('wa').onclick=aw;$('wi').onkeydown=function(e){if(e.key==='Enter')aw()};rw();
+// ---- tricks
+var TR=[["Active recall","Test yourself instead of rereading","Facts, formulas, definitions","10 to 20 min",5,4,["Close your notes and book.","Write everything you remember about the topic on a blank page.","Open your notes and mark every gap in a different colour, then repeat on those gaps."],"Pick something you studied yesterday and write 5 things you remember. Two minutes."],
+["Spaced repetition","Revisit topics just before you forget","Anything you must remember for weeks","5 to 10 min per review",5,2,["Study the topic today.","Review it after 1 day, then 3 days, then 7 days, then 14.","Spend the review testing yourself, not rereading."],"Write today’s topic on tomorrow’s and day 3’s page of your planner."],
+["Teach it","Explain it so a 10-year-old gets it","Concepts that feel fuzzy","10 min",4,3,["Pick one concept and explain it out loud, simply.","Notice where you hesitate or use vague words.","Go back to the notes for only those parts, then explain again."],"Explain one concept to a friend, a pet or a wall right now."],
+["Past papers","Practise the real thing under real conditions","Final 2 to 3 weeks","1 to 3 hours",5,4,["Set a timer and do the paper without help.","Mark honestly using the mark scheme.","List your mistake types and fix those first."],"Find one past paper question and answer it in exam time."],
+["Sleep and breaks","Memory is saved while you rest","Always, especially the night before","7 to 9 hours of sleep",5,1,["Keep a fixed bedtime, even in exam season.","Take a 10-minute break after each 45-minute block.","Stop studying 1 hour before bed."],"Decide tonight’s bedtime and set an alarm for it."]];
+function meter(n){var s='';for(var i=0;i<5;i++)s+='<span'+(i<n?' class="f"':'')+'></span>';return s}
+function sel(i){var x=TR[i];$('tl').querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+$('dp').innerHTML='<h2>'+x[0]+'</h2><p>'+x[1]+'</p><div class="row"><div class="mt"><small>Impact</small>'+meter(x[4])+'</div><div class="mt e"><small>Effort</small>'+meter(x[5])+'</div><div class="mt"><small>Best for</small>'+x[2]+'</div><div class="mt"><small>Time</small>'+x[3]+'</div></div><ol>'+x[6].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ol><div class="try"><b>Try it now:</b> '+x[7]+'</div>'}
+TR.forEach(function(x,i){var b=document.createElement('button');b.innerHTML='<b>'+x[0]+'</b><span>'+x[1]+'</span>';b.onclick=function(){sel(i)};$('tl').appendChild(b)});sel(0);
+// ---- myths
+var M=[["“I must study 12 hours a day.”","Short, focused sessions with breaks beat marathons. Memory builds when you rest."],["“All-nighters help.”","Sleep locks in what you learned. Skipping it hurts recall and mood."],["“Rereading is revising.”","Testing yourself works better. Close the book and write what you remember."],["“Stress means I’ll do badly.”","A little stress sharpens you. Calm it with breathing and it turns into energy."],["“I’m the only one panicking.”","Exam stress is one of teens’ biggest worries everywhere. You are far from alone."],["“Asking for help is failing.”","Top students use teachers, friends and tutors. Help is a study technique."]],mi=0,mf=$('mf');
+function sm(){mf.classList.remove('on');mf.innerHTML='<i><h3>'+M[mi][0]+'</h3><p>Tap to flip</p></i><i><h3>The truth</h3><p>'+M[mi][1]+'</p></i>';$('mc').textContent='Myth '+(mi+1)+' of '+M.length}
+mf.onclick=function(){mf.classList.toggle('on')};$('mn').onclick=function(){mi=(mi+1)%M.length;sm()};$('mp').onclick=function(){mi=(mi+M.length-1)%M.length;sm()};sm();
+// ---- checklist
+var C=["Pack bag, admit card and stationery tonight","Light 30-minute skim, then stop studying","Proper dinner and water","Screens off, fixed bedtime","Breakfast in the morning, even small","Arrive early, do 4 rounds of box breathing","Read all questions first, start with ones you know","If you blank, skip it and come back"],cl=$('cl');
+C.forEach(function(c){var l=document.createElement('label');l.className='ck';l.innerHTML='<input type="checkbox"><span>'+c+'</span>';l.firstChild.onchange=upd;cl.appendChild(l)});
+function upd(){var n=cl.querySelectorAll('input:checked').length;$('pb').style.width=n/C.length*100+'%';$('pm').textContent=n==C.length?'You’re ready. You prepared and you showed up. That’s what counts.':n+' of '+C.length+' done'}
+var h0=location.hash.slice(1);go(P.some(function(p){return p[0]===h0})?h0:'home');
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var b=nav.querySelector('[aria-current]');if(b)ind(b)});
+})();
+</script>
+</body>
+</html>
